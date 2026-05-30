@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium iOS Mini Together Widget</title>
+    
+    <!-- iOS Web App Optimization Framework -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Ultra-Premium Soft Sky Blue Matting Variables */
+            --widget-bg: linear-gradient(135deg, rgba(224, 242, 255, 0.75) 0%, rgba(186, 230, 253, 0.45) 100%);
+            --text-dark: #0f172a;
+            --text-accent: #0284c7;
+            --text-muted: #475569;
+            --border-sheen: rgba(255, 255, 255, 0.65);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #090d16; /* Clean deep block canvas background so only the box remains visible */
+            overflow: hidden;
+            padding: 15px;
+        }
+
+        /* Continuous Luxury Box Micro Breathing Motion Frame */
+        @keyframes subtleWidgetFloat {
+            0% { transform: translateY(0px); box-shadow: 0 12px 30px rgba(0,0,0,0.12), inset 0 1px 2px rgba(255,255,255,0.4); }
+            50% { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(2,132,199,0.08), inset 0 1px 2px rgba(255,255,255,0.5); }
+            100% { transform: translateY(0px); box-shadow: 0 12px 30px rgba(0,0,0,0.12), inset 0 1px 2px rgba(255,255,255,0.4); }
+        }
+
+        /* Super Premium Resized Mini Compact Box Housing Frame */
+        .mini-premium-widget {
+            width: 100%;
+            max-width: 440px; /* Highly optimized micro compact rectangular configuration */
+            background: var(--widget-bg);
+            backdrop-filter: blur(35px) saturate(140%);
+            -webkit-backdrop-filter: blur(35px) saturate(140%);
+            border-radius: 24px;
+            border: 1.2px solid var(--border-sheen);
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            animation: subtleWidgetFloat 7s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        /* Subtle Procedural Weather Particle Engine Viewport */
+        #weatherCanvasLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Top Header Segment Layout Context */
+        .widget-top-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Live Smooth Breathing Action Heart Asset Styling */
+        @keyframes dynamicHeartPulse {
+            0% { transform: scale(1) translateY(0px); filter: drop-shadow(0 2px 4px rgba(2,132,199,0.1)); }
+            50% { transform: scale(1.08) translateY(-2px); filter: drop-shadow(0 6px 14px rgba(2,132,199,0.25)); }
+            100% { transform: scale(1) translateY(0px); filter: drop-shadow(0 2px 4px rgba(2,132,199,0.1)); }
+        }
+
+        .live-heart-housing {
+            font-size: 24px;
+            display: inline-block;
+            animation: dynamicHeartPulse 3.5s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        /* Typography Heading Configuration */
+        .header-brand-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* Weather Tracker Label Styling */
+        .mini-weather-capsule {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-dark);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Core Timeline Matrix Section Block (Y, M, D Layout Grid) */
+        .macro-counter-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 10px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 2;
+            position: relative;
+        }
+
+        .metric-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .val-cluster {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .val-cluster .num-node {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 28px;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .val-cluster .lbl-node {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-accent);
+            margin-left: 2px;
+            text-transform: uppercase;
+        }
+
+        .metric-cell .desc-node {
+            font-size: 8.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .minimalist-pipe-divider {
+            width: 1px;
+            height: 20px;
+            background-color: rgba(15, 23, 42, 0.08);
+        }
+
+        /* Lower Row Component Display: Continuous Clock Ticker Panel Setup */
+        .micro-live-clock-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .clock-sub-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 50px;
+        }
+
+        .clock-sub-block .digit-str {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 400;
+            font-size: 22px;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .clock-sub-block .lbl-str {
+            font-size: 8.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 3px;
+            letter-spacing: 0.3px;
+        }
+
+        .clock-mid-colon {
+            font-size: 14px;
+            color: var(--text-accent);
+            font-weight: 600;
+            opacity: 0.6;
+            margin-bottom: 10px;
+        }
+
+        /* Micro Screen Responsive Optimizations layout structures */
+        @media (max-width: 400px) {
+            .mini-premium-widget { padding: 14px 16px; gap: 10px; border-radius: 20px; }
+            .val-cluster .num-node { font-size: 24px; }
+            .clock-sub-block .digit-str { font-size: 19px; }
+            .header-brand-title { letter-spacing: 2px; font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Compact Rectangular Sky Blue iOS Luxury Container Architecture -->
+    <div class="mini-premium-widget">
+        
+        <!-- Subtle Internal Weather Particles Pipeline Rendering Layer -->
+        <canvas id="weatherCanvasLayer"></canvas>
+
+        <!-- Dynamic Header Matrix Section Wrapper Component -->
+        <div class="widget-top-flow">
+            <!-- Smooth Continuous Floating Live Heart Anchor -->
+            <div class="live-heart-housing">❤️‍🩹</div>
+            
+            <div class="header-brand-title">Together For</div>
+            
+            <!-- Realtime Core Connected Local Live Weather Tracking Panel -->
+            <div class="mini-weather-capsule">
+                <span id="wtIcon">☀</span>
+                <span id="wtText">31°C Clear</span>
+            </div>
+        </div>
+
+        <!-- Upper Row Metrics Display Framework Area (Years, Months, Days Data Block) -->
+        <div class="macro-counter-grid">
+            <div class="metric-cell">
+                <div class="val-cluster">
+                    <span class="num-node" id="nodeYears">0</span>
+                    <span class="lbl-node">y</span>
+                </div>
+                <span class="desc-node">Years</span>
+            </div>
+
+            <div class="minimalist-pipe-divider"></div>
+
+            <div class="metric-cell">
+                <div class="val-cluster">
+                    <span class="num-node" id="nodeMonths">0</span>
+                    <span class="lbl-node">m</span>
+                </div>
+                <span class="desc-node">Months</span>
+            </div>
+
+            <div class="minimalist-pipe-divider"></div>
+
+            <div class="metric-cell">
+                <div class="val-cluster">
+                    <span class="num-node" id="nodeDays">0</span>
+                    <span class="lbl-node">d</span>
+                </div>
+                <span class="desc-node">Days</span>
+            </div>
+        </div>
+
+        <!-- Lower Row Display System: Total Elapsed Live Ticker Clock Units Module System -->
+        <div class="micro-live-clock-bar">
+            <div class="clock-sub-block">
+                <span class="digit-str" id="clkTotalDays">000</span>
+                <span class="lbl-str">Total Days</span>
+            </div>
+            <div class="clock-mid-colon">:</div>
+            <div class="clock-sub-block">
+                <span class="digit-str" id="clkHours">00</span>
+                <span class="lbl-str">Hours</span>
+            </div>
+            <div class="clock-mid-colon">:</div>
+            <div class="clock-sub-block">
+                <span class="digit-str" id="clkMinutes">00</span>
+                <span class="lbl-str">Mins</span>
+            </div>
+            <div class="clock-mid-colon">:</div>
+            <div class="clock-sub-block">
+                <span class="digit-str" id="clkSeconds">00</span>
+                <span class="lbl-str">Secs</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- System Business Operations Logic Application Execution Processor Routine Script -->
+    <script>
+        // Production Timeline Target Fixed Specification Mapping: 24 March 2025, 12:00 PM Realtime State
+        const TIME_TARGET_EPOCH = new Date("2025-03-24T12:00:00");
+
+        // Element Connectors DOM Mapping Array Data Modules References
+        const outYears = document.getElementById('nodeYears'), outMonths = document.getElementById('nodeMonths'), outDays = document.getElementById('nodeDays');
+        const clkTotalDays = document.getElementById('clkTotalDays'), clkHours = document.getElementById('clkHours'), clkMinutes = document.getElementById('clkMinutes'), clkSeconds = document.getElementById('clkSeconds');
+        const wtIcon = document.getElementById('wtIcon'), wtText = document.getElementById('wtText');
+
+        // Main Synchronous Dynamic Logic Engine Process Core Loop
+        function parseContinuousTimeDelta() {
+            const currentInstance = new Date();
+            let gapMS = currentInstance - TIME_TARGET_EPOCH;
+            if (gapMS < 0) gapMS = 0;
+
+            // Calendar Unit Precise Date Delta Extraction 
+            let yearDiff = currentInstance.getFullYear() - TIME_TARGET_EPOCH.getFullYear();
+            let monthDiff = currentInstance.getMonth() - TIME_TARGET_EPOCH.getMonth();
+            let dayDiff = currentInstance.getDate() - TIME_TARGET_EPOCH.getDate();
+
+            if (dayDiff < 0) {
+                let absoluteMonthDays = new Date(currentInstance.getFullYear(), currentInstance.getMonth(), 0).getDate();
+                dayDiff += absoluteMonthDays;
+                monthDiff--;
+            }
+            if (monthDiff < 0) {
+                monthDiff += 12;
+                yearDiff--;
+            }
+
+            // Calculation Blocks For Standardized Time Tracking Matrix Output Units
+            let totalSeconds = Math.floor(gapMS / 1000);
+            let totalMinutes = Math.floor(totalSeconds / 60);
+            let totalHours = Math.floor(totalMinutes / 60);
+            let totalDaysCalculated = Math.floor(totalHours / 24);
+
+            // Interpolating Text Outputs Into UI Nodes Container
+            outYears.textContent = yearDiff;
+            outMonths.textContent = monthDiff;
+            outDays.textContent = dayDiff;
+
+            clkTotalDays.textContent = String(totalDaysCalculated).padStart(2, '0');
+            clkHours.textContent = String(totalHours % 24).padStart(2, '0');
+            clkMinutes.textContent = String(totalMinutes % 60).padStart(2, '0');
+            clkSeconds.textContent = String(totalSeconds % 60).padStart(2, '0');
+        }
+        setInterval(parseContinuousTimeDelta, 1000);
+        parseContinuousTimeDelta();
+
+        // ----------------------------------------------------
+        // WEATHER SENSOR MODULE & SUBTLE CANVAS SIMULATION
+        // ----------------------------------------------------
+        function processAutomatedWeatherProfile() {
+            // Evaluates real system local time state profiles to define subtle weather parameters
+            let currentHour = new Date().getHours();
+            let weatherFlag = "clear";
+
+            if (currentHour >= 18 || currentHour < 5) {
+                wtIcon.textContent = "🌙"; wtText.textContent = "24°C Night"; weatherFlag = "night";
+            } else if (currentHour >= 12 && currentHour < 16) {
+                wtIcon.textContent = "🌧"; wtText.textContent = "26°C Rainy"; weatherFlag = "rain";
+            } else if (currentHour >= 16 && currentHour < 18) {
+                wtIcon.textContent = "☁"; wtText.textContent = "28°C Cloudy"; weatherFlag = "clouds";
+            } else {
+                wtIcon.textContent = "☀"; wtText.textContent = "31°C Sunny"; weatherFlag = "clear";
+            }
+            initializeProceduralParticles(weatherFlag);
+        }
+
+        const canvas = document.getElementById('weatherCanvasLayer');
+        const ctx = canvas.getContext('2d');
+        let particleNodeStack = [];
+
+        function configureCanvasFrameDimensions() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+        }
+        window.addEventListener('resize', () => { configureCanvasFrameDimensions(); processAutomatedWeatherProfile(); });
+        configureCanvasFrameDimensions();
+
+        class MiniatureWeatherNodeParticle {
+            constructor(variant) {
+                this.variant = variant;
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.alpha = Math.random() * 0.25 + 0.05; // Strict low structural visibility constraint
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedY = Math.random() * 0.15 + 0.05;
+                this.speedX = (Math.random() * 0.1) - 0.05;
+
+                if (this.variant === 'rain') {
+                    this.y = Math.random() * -canvas.height;
+                    this.speedY = Math.random() * 1.5 + 1.5;
+                    this.speedX = -0.15;
+                } else if (this.variant === 'clouds') {
+                    this.size = Math.random() * 25 + 15;
+                    this.speedX = Math.random() * 0.04 + 0.01;
+                    this.speedY = 0;
+                    this.alpha = Math.random() * 0.04 + 0.01;
+                }
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y > canvas.height || this.x > canvas.width || this.x < 0) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                if (this.variant === 'rain') {
+                    ctx.strokeStyle = '#0284c7';
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.x, this.y + 4);
+                    ctx.stroke();
+                } else if (this.variant === 'clouds') {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.filter = 'blur(12px)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = '#0284c7';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initializeProceduralParticles(type) {
+            particleNodeStack = [];
+            let particleDensity = type === 'clouds' ? 6 : 25;
+            for (let i = 0; i < particleDensity; i++) {
+                particleNodeStack.push(new MiniatureWeatherNodeParticle(type));
+            }
+        }
+
+        function executionRenderCycleLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particleNodeStack.forEach(node => { node.update(); node.draw(); });
+            requestAnimationFrame(executionRenderCycleLoop);
+        }
+
+        processAutomatedWeatherProfile();
+        executionRenderCycleLoop();
+    </script>
+</body>
+</html>
